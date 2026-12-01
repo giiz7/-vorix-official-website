@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<title>VORIX — Beyond the Ordinary</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#08090b;
+  --white:#f2f1ed;
+  --muted:#92949a;
+  --line:rgba(255,255,255,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:Manrope,Arial,sans-serif;
+  min-height:100vh;overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:20;
+  opacity:.10;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+button{font:inherit;color:inherit}
+.topbar{
+  position:absolute;z-index:10;top:0;left:0;width:100%;
+  padding:25px 6%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);
+}
+.brand{display:flex;flex-direction:column;gap:5px}
+.brand-name{font-size:22px;font-weight:800;letter-spacing:.22em}
+.brand-tag{font:9px "DM Mono",monospace;letter-spacing:.2em;color:#9da0a5}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-note{font:10px "DM Mono",monospace;color:#aaa;letter-spacing:.12em}
+.menu{
+  width:40px;height:40px;border:1px solid var(--line);
+  border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.04);font-size:18px;
+}
+.hero{
+  min-height:100svh;position:relative;isolation:isolate;
+  display:flex;align-items:center;overflow:hidden;
+  padding:150px 8% 90px;
+}
+.world{
+  position:absolute;inset:0;z-index:-3;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 70% 44%,rgba(110,119,130,.23),transparent 36%),
+    radial-gradient(ellipse at 20% 90%,rgba(90,95,105,.12),transparent 38%),
+    linear-gradient(125deg,#08090b 20%,#15171b 58%,#08090b);
+  transition:filter 1s,background 1s;
+}
+.world:before{
+  content:"";position:absolute;width:68vw;height:68vw;
+  max-width:850px;max-height:850px;right:-5%;top:5%;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 27%,
+    #fff 0,#d9dde1 2%,#858c95 8%,#30353d 20%,
+    #101216 43%,#050608 65%);
+  box-shadow:inset -35px -30px 65px #000,
+    inset 10px 10px 45px rgba(255,255,255,.45),
+    0 0 100px rgba(190,200,215,.12);
+  opacity:.76;filter:contrast(1.15);
+  animation:float 12s ease-in-out infinite;
+}
+.world:after{
+  content:"";position:absolute;inset:-20%;
+  background:repeating-linear-gradient(115deg,
+    transparent 0 90px,rgba(255,255,255,.035) 91px,
+    transparent 93px 180px);
+  transform:perspective(700px) rotateX(62deg) translateY(22%);
+  mask-image:linear-gradient(transparent,#000 35%,transparent 90%);
+}
+@keyframes float{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  50%{transform:translate3d(-2%,2%,0) rotate(5deg)}
+}
+.world[data-world="brand"]{filter:hue-rotate(12deg)}
+.world[data-world="campaign"]{filter:hue-rotate(35deg) contrast(1.12)}
+.world[data-world="film"]{filter:hue-rotate(-18deg) brightness(.8)}
+.world[data-world="experience"]{filter:hue-rotate(55deg)}
+.world[data-world="extra"]{filter:contrast(1.25) brightness(1.12)}
+.world[data-world="surprise"]{filter:hue-rotate(120deg) contrast(1.2)}
+.hero-content{width:min(720px,100%);position:relative;z-index:2}
+.eyebrow{
+  font:10px "DM Mono",monospace;letter-spacing:.28em;
+  color:#b8bbc0;text-transform:uppercase;margin-bottom:27px;
+  display:flex;align-items:center;gap:12px;
+}
+.eyebrow:before{content:"";width:32px;height:1px;background:#c6c9cd}
+h1{
+  font-size:clamp(52px,9vw,112px);line-height:.91;
+  letter-spacing:-.075em;font-weight:500;
+}
+h1 span{
+  display:block;color:transparent;
+  background:linear-gradient(110deg,#fff 5%,#9da3ab 28%,
+    #fff 42%,#626973 58%,#e9ecef 75%,#777e88 100%);
+  background-size:220% auto;background-clip:text;
+  -webkit-background-clip:text;animation:shine 8s linear infinite;
+}
+@keyframes shine{to{background-position:220% center}}
+.intro{
+  max-width:390px;margin-top:28px;color:#a7a9ae;
+  font-size:13px;line-height:1.9;font-weight:300;
+}
+.hero-actions{display:flex;align-items:center;gap:22px;margin-top:42px;flex-wrap:wrap}
+.primary{
+  border:1px solid rgba(255,255,255,.7);background:#e8e9e9;color:#111;
+  padding:16px 23px;font-size:10px;letter-spacing:.16em;
+  font-weight:800;cursor:pointer;transition:.3s;
+}
+.primary:hover{background:#fff;transform:translateY(-3px);box-shadow:0 10px 35px #ffffff20}
+.secondary{font:10px "DM Mono",monospace;letter-spacing:.12em;color:#b7b9bd}
+.scroll-cue{
+  position:absolute;bottom:35px;left:8%;display:flex;gap:12px;align-items:center;
+  color:#777b82;font:9px "DM Mono",monospace;letter-spacing:.18em;
+}
+.scroll-line{height:1px;width:45px;background:#777}
+.side-index{
+  position:absolute;right:6%;bottom:35px;color:#777;
+  font:9px "DM Mono",monospace;letter-spacing:.16em;
+}
+.section{padding:110px 8%;position:relative}
+.section-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;margin-bottom:45px}
+.kicker{font:10px "DM Mono",monospace;letter-spacing:.22em;color:#969ba2}
+.section h2{
+  font-size:clamp(31px,5vw,60px);font-weight:400;
+  letter-spacing:-.06em;line-height:1.05;margin-top:17px;
+}
+.section-desc{max-width:260px;color:#858990;font-size:12px;line-height:1.8}
+.choices{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  border-top:1px solid var(--line);border-left:1px solid var(--line);
+}
+.choice{
+  min-height:160px;padding:25px 27px;border:0;
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  text-align:left;cursor:pointer;position:relative;overflow:hidden;
+  transition:background .4s,transform .3s;
+}
+.choice:before{
+  content:"";position:absolute;inset:0;opacity:0;
+  background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.18),transparent 48%);
+  transition:opacity .4s;
+}
+.choice:hover:before,.choice.active:before{opacity:1}
+.choice:hover{background-color:#ffffff0c}
+.choice.active{background:linear-gradient(135deg,#ffffff18,#ffffff05)}
+.choice-num{font:10px "DM Mono",monospace;color:#777d85}
+.choice-title{display:block;margin-top:29px;font-size:clamp(14px,2vw,19px);letter-spacing:.03em;font-weight:600}
+.choice-arrow{position:absolute;right:25px;bottom:24px;color:#9ba0a7;font-size:19px}
+.choice-desc{display:block;margin-top:8px;color:#858990;font-size:10px;letter-spacing:.04em}
+.project-panel{
+  margin-top:28px;padding:30px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  backdrop-filter:blur(18px);display:none;
+}
+.project-panel.show{display:block;animation:rise .6s ease both}
+@keyframes rise{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.panel-label{font:10px "DM Mono",monospace;color:#9ba0a7;letter-spacing:.2em}
+.panel-title{font-size:clamp(24px,4vw,38px);font-weight:400;margin:13px 0}
+.panel-text{color:#a2a5aa;font-size:12px;line-height:1.8;max-width:550px}
+.panel-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:24px;flex-wrap:wrap}
+.panel-link{font:10px "DM Mono",monospace;letter-spacing:.13em;border-bottom:1px solid #aaa;padding-bottom:7px}
+.reset{border:0;background:none;color:#858990;font:10px "DM Mono",monospace;cursor:pointer}
+.manifesto{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:85px 8%;text-align:center;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.08),transparent 65%);
+}
+.manifesto p{font:10px "DM Mono",monospace;letter-spacing:.25em;color:#9da1a7}
+.manifesto h2{
+  font-size:clamp(35px,7vw,82px);font-weight:400;
+  letter-spacing:-.07em;margin:20px auto;
+}
+.manifesto h2 span{color:#888e97}
+.manifesto .small{font-size:12px;letter-spacing:0;line-height:1.8;max-width:420px;margin:auto;color:#92969d}
+.footer{
+  padding:35px 6%;display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
+}
+.footer-brand{font-size:15px;font-weight:800;letter-spacing:.2em}
+.footer-copy{font:9px "DM Mono",monospace;color:#777;letter-spacing:.1em}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:650px){
+  .topbar{padding:19px 6%}
+  .brand-name{font-size:19px}
+  .nav-note{font-size:8px}
+  .hero{padding:135px 7% 100px;min-height:94svh}
+  .world:before{width:105vw;height:105vw;right:-40%;top:17%;opacity:.55}
+  .hero-content{width:100%}
+  h1{font-size:clamp(53px,14vw,82px)}
+  .intro{font-size:12px;max-width:310px}
+  .hero-actions{gap:17px;margin-top:32px}
+  .section{padding:80px 7%}
+  .section-top{display:block}
+  .section-desc{margin-top:20px}
+  .choices{grid-template-columns:1fr}
+  .choice{min-height:135px;padding:22px}
+  .choice-title{margin-top:22px}
+  .project-panel{padding:22px}
+  .manifesto{padding:75px 7%}
+  .scroll-cue{left:7%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="VORIX home">
+    <!-- Insert the approved original VORIX logo asset here when available -->
+    <span class="brand-name">VORIX</span>
+    <span class="brand-tag">BEYOND THE ORDINARY.</span>
+  </a>
+  <div class="nav-right">
+    <span class="nav-note">INDEPENDENT CREATIVE HOUSE</span>
+    <div class="menu" aria-hidden="true">✳</div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="world" id="world" data-world="default"></div>
+  <div class="hero-content">
+    <div class="eyebrow">INDEPENDENT CREATIVE HOUSE</div>
+    <h1>BEYOND<br><span>THE ORDINARY.</span></h1>
+    <p class="intro">
+      We build identities, shape ideas and create experiences
+      that move beyond the expected. Welcome to a different
+      creative universe.
+    </p>
+    <div class="hero-actions">
+      <button class="primary" id="exploreButton">DISCOVER YOUR WORLD ↗</button>
+      <span class="secondary">ALGERIA · WORKING EVERYWHERE</span>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="scroll-line"></span> SCROLL TO EXPLORE</div>
+  <div class="side-index">V / 001 — THE BEGINNING</div>
+</section>
+
+<section class="section" id="discover">
+  <div class="section-top reveal">
+    <div>
+      <div class="kicker">01 — YOUR NEXT CHAPTER</div>
+      <h2>WHAT ARE YOU<br>HERE TO CREATE?</h2>
+    </div>
+    <p class="section-desc">
+      Every extraordinary project starts with an idea.
+      Choose your direction and let's explore what's possible.
+    </p>
+  </div>
+
+  <div class="choices reveal">
+    <button class="choice" data-choice="brand">
+      <span class="choice-num">01 / IDENTITY</span>
+      <span class="choice-title">BUILD A BRAND</span>
+      <span class="choice-desc">Identity · Strategy · Visual worlds</span>
+      <span class="choice-arrow">↗</span>
+    </button>
+    <button class="choice" data-choice="campaign">
+      <span class="choice-num">02 / IMPACT</span>
+      <span class="choice-title">CREATE A CAMPAIGN</span>
+      <span class="choice-desc">Creative direction · Campaigns · Stories</span>
+      <span class="choice-arrow">↗</span>
+    </button>
+    <button class="choice" data-choice="film">
+      <span class="choice-num">03 / MOTION</span>
+      <span class="choice-title">PRODUCE A FILM</span>
+      <span class="choice-desc">Film · Motion · Visual storytelling</span>
+      <span class="choice-arrow">↗</span>
+    </button>
+    <button class="choice" data-choice="experience">
+      <span class="choice-num">04 / DIGITAL</span>
+      <span class="choice-title">DESIGN AN EXPERIENCE</span>
+      <span class="choice-desc">Digital worlds · Interactive experiences</span>
+      <span class="choice-arrow">↗</span>
+    </button>
+    <button class="choice" data-choice="extra">
+      <span class="choice-num">05 / EXPERIMENTAL</span>
+      <span class="choice-title">SOMETHING EXTRAORDINARY</span>
+      <span class="choice-desc">An idea that doesn't fit a category</span>
+      <span class="choice-arrow">↗</span>
+    </button>
+    <button class="choice" data-choice="surprise">
+      <span class="choice-num">06 / DISCOVERY</span>
+      <span class="choice-title">SURPRISE ME</span>
+      <span class="choice-desc">Take me somewhere unexpected</span>
+      <span class="choice-arrow">✳</span>
+    </button>
+  </div>
+
+  <div class="project-panel" id="projectPanel" aria-live="polite">
+    <div class="panel-label" id="panelLabel">YOUR WORLD / SELECTED</div>
+    <h3 class="panel-title" id="panelTitle">A NEW WORLD STARTS HERE.</h3>
+    <p class="panel-text" id="panelText">
+      Tell us about the idea you want to bring to life.
+      Every great creation begins with a conversation.
+    </p>
+    <div class="panel-bottom">
+      <a class="panel-link" id="contactLink" href="mailto:hello@vorix.studio?subject=Let's%20create%20something%20extraordinary">
+        START A CONVERSATION ↗
+      </a>
+      <button class="reset" id="resetButton">← CHOOSE ANOTHER WORLD</button>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto reveal">
+  <p>OUR POINT OF VIEW</p>
+  <h2>NOT HERE TO FOLLOW.<br><span>HERE TO CREATE.</span></h2>
+  <p class="small">
+    We believe in ideas without borders, bold creative thinking
+    and work that leaves a mark. The ordinary is never the destination.
+  </p>
+</section>
+</main>
+
+<footer class="footer">
+  <div>
+    <div class="footer-brand">VORIX</div>
+    <div class="footer-copy">BEYOND THE ORDINARY.</div>
+  </div>
+  <div class="footer-copy">INDEPENDENT BY NATURE. CREATIVE BY DESIGN.</div>
+  <div class="footer-copy">© <span id="year"></span> VORIX</div>
+</footer>
+
+<script>
+const worlds = {
+  brand: {
+    label: "01 / BRAND WORLD",
+    title: "GIVE YOUR IDEA AN IDENTITY.",
+    text: "Build a distinctive brand through strategy, visual identity and a world that people remember."
+  },
+  campaign: {
+    label: "02 / CAMPAIGN WORLD",
+    title: "MAKE YOUR MESSAGE IMPOSSIBLE TO IGNORE.",
+    text: "Transform your message into a creative campaign with a clear point of view and a powerful visual story."
+  },
+  film: {
+    label: "03 / FILM WORLD",
+    title: "LET YOUR STORY MOVE.",
+    text: "Explore film, motion and visual storytelling to bring your ideas to life through moving images."
+  },
+  experience: {
+    label: "04 / DIGITAL WORLD",
+    title: "CREATE A WORLD PEOPLE CAN ENTER.",
+    text: "Discover digital experiences that connect design, interaction and imagination."
+  },
+  extra: {
+    label: "05 / EXPERIMENTAL WORLD",
+    title: "MAKE ROOM FOR THE UNEXPECTED.",
+    text: "Have an idea that doesn't fit a category? We are ready to explore unusual creative possibilities."
+  },
+  surprise: {
+    label: "06 / DISCOVERY MODE",
+    title: "EXPECT THE UNEXPECTED.",
+    text: "Welcome to the VORIX universe. Explore new creative directions and imagine what we could make together."
+  }
+};
+
+const worldElement = document.getElementById("world");
+const panel = document.getElementById("projectPanel");
+const panelLabel = document.getElementById("panelLabel");
+const panelTitle = document.getElementById("panelTitle");
+const panelText = document.getElementById("panelText");
+const choices = document.querySelectorAll(".choice");
+
+function selectWorld(name) {
+  const item = worlds[name];
+  if (!item) return;
+
+  worldElement.dataset.world = name;
+  panelLabel.textContent = item.label;
+  panelTitle.textContent = item.title;
+  panelText.textContent = item.text;
+
+  choices.forEach(button => {
+    button.classList.toggle("active", button.dataset.choice === name);
+  });
+
+  panel.classList.remove("show");
+  void panel.offsetWidth;
+  panel.classList.add("show");
+
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+choices.forEach(button => {
+  button.addEventListener("click", () => {
+    selectWorld(button.dataset.choice);
+  });
+});
+
+document.getElementById("exploreButton").addEventListener("click", () => {
+  document.getElementById("discover").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("resetButton").addEventListener("click", () => {
+  panel.classList.remove("show");
+  worldElement.dataset.world = "default";
+  choices.forEach(button => button.classList.remove("active"));
+  document.getElementById("discover").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+</body>
+</html>
